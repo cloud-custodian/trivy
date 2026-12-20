@@ -68,6 +68,7 @@ nav:
                   - Contribute Checks: guide/scanner/misconfiguration/custom/contribute-checks.md
           - Secret: guide/scanner/secret.md
           - License: guide/scanner/license.md
+          - Cryptographic Asset: guide/scanner/crypto.md
       - Coverage:
           - Overview: guide/coverage/index.md
           - OS:
@@ -135,6 +136,7 @@ nav:
           - Others: guide/configuration/others.md
       - Supply Chain:
           - SBOM: guide/supply-chain/sbom.md
+          - Package Digests: guide/supply-chain/package-digests.md
           - Attestation:
               - SBOM: guide/supply-chain/attestation/sbom.md
               - Cosign Vulnerability Scan Record: guide/supply-chain/attestation/vuln.md
@@ -211,6 +213,7 @@ nav:
           - Modes:
               - Standalone: guide/references/modes/standalone.md
               - Client/Server: guide/references/modes/client-server.md
+          - Compatibility and Stability: guide/references/compatibility.md
           - Troubleshooting: guide/references/troubleshooting.md
           - Terminology: guide/references/terminology.md
           - Abbreviations: guide/references/abbreviations.md

@@ -25,7 +25,7 @@ func init() {
 	analyzer.RegisterAnalyzer(newRPMPkgAnalyzer())
 }
 
-const version = 3
+const version = 4
 
 var (
 	requiredFiles = []string{
@@ -184,9 +184,10 @@ func (a rpmPkgAnalyzer) listPkgs(ctx context.Context, db RPMDB) (types.Packages,
 			DependsOn:       pkg.Requires, // Will be replaced with package IDs
 			Maintainer:      pkg.Vendor,
 			Repository:      repo,
-			Digest:          d,
+			Digest:          d, // TODO: Remove this backward-compatibility assignment when Package.Digest is removed.
 			InstalledFiles:  files,
 		}
+		p.AddDigests(digest.NewSourcedDigest(d, digest.SourceRPMSigMD5))
 		pkgs = append(pkgs, p)
 		installedFiles = append(installedFiles, files...)
 
@@ -232,24 +233,21 @@ func (a rpmPkgAnalyzer) StaticPaths() []string {
 func splitFileName(filename string) (name, ver, rel string, err error) {
 	filename = strings.TrimSuffix(filename, ".rpm")
 
-	archIndex := strings.LastIndex(filename, ".")
-	if archIndex == -1 {
+	nvr, _, found := strings.CutLast(filename, ".") // Trim arch
+	if !found {
 		return "", "", "", errUnexpectedNameFormat
 	}
 
-	relIndex := strings.LastIndex(filename[:archIndex], "-")
-	if relIndex == -1 {
+	nv, rel, found := strings.CutLast(nvr, "-")
+	if !found {
 		return "", "", "", errUnexpectedNameFormat
 	}
-	rel = filename[relIndex+1 : archIndex]
 
-	verIndex := strings.LastIndex(filename[:relIndex], "-")
-	if verIndex == -1 {
+	name, ver, found = strings.CutLast(nv, "-")
+	if !found {
 		return "", "", "", errUnexpectedNameFormat
 	}
-	ver = filename[verIndex+1 : relIndex]
 
-	name = filename[:verIndex]
 	return name, ver, rel, nil
 }
 
