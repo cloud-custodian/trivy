@@ -1,0 +1,24 @@
+pkg/iac/scanners/terraform/parser/evaluator.go
+  h_07d49deca46b44 38,197
+pkg/iac/scanners/terraform/parser/load_module.go
+  h_07d49deca46b44 32-36
+pkg/iac/scanners/terraform/parser/null_inputs.go
+  h_07d49deca46b44 1-138
+pkg/iac/scanners/terraform/parser/parser.go
+  h_07d49deca46b44 61-62,78,101,392-411
+pkg/iac/scanners/terraform/parser/parser_test.go
+  h_07d49deca46b44 3783-4074
+pkg/iac/terraform/attribute.go
+  h_07d49deca46b44 349-366
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "dcc15d477c74ce6d87795cbf70c17a444cb5b19f",
+  "prompts": {},
+  "humans": {
+    "h_07d49deca46b44": {
+      "author": "AJ Kerrigan <aj@stacklet.io>"
+    }
+  }
+}
