@@ -1,0 +1,29 @@
+pkg/iac/scanners/terraform/parser/evaluator.go
+  s_22b6f1bba34f89::t_dd105c03d1d4d7 38,197
+pkg/iac/scanners/terraform/parser/load_module.go
+  s_22b6f1bba34f89::t_7ac97bfabb4f1a 32-36
+pkg/iac/scanners/terraform/parser/null_inputs.go
+  s_22b6f1bba34f89::t_6d7f2b4eb3ed11 1-138
+pkg/iac/scanners/terraform/parser/parser.go
+  s_22b6f1bba34f89::t_7a2e1fe3ae3472 61-62,78,101,392-411
+pkg/iac/scanners/terraform/parser/parser_test.go
+  s_22b6f1bba34f89::t_c8fa099644f424 3783-4074
+pkg/iac/terraform/attribute.go
+  s_22b6f1bba34f89::t_6b06ecf27b6fee 349-366
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "dc1ea21c1dcb477acbaf3e58d7c8b617bb660f72",
+  "prompts": {},
+  "sessions": {
+    "s_22b6f1bba34f89": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f753fef7-cf97-418d-a3a2-5becae9c1247",
+        "model": "claude-opus-5-6"
+      },
+      "human_author": "sim <sim@localhost>"
+    }
+  }
+}
